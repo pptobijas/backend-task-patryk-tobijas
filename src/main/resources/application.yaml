@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: tor-exit-nodes
+
+tor:
+  exit-nodes:
+    source-url: https://check.torproject.org/exit-addresses
+    refresh-interval: 15m
+    max-snapshot-age: 2h
+    connect-timeout: 3s
+    read-timeout: 10s
+    max-response-size: 5MB
+
+management:
+  endpoint:
+    health:
+      show-details: always
+  health:
+    diskspace:
+      enabled: false
+    ssl:
+      enabled: false
+
+logging:
+  level:
+    org.springframework.web.servlet.mvc.support.DefaultHandlerExceptionResolver: error
